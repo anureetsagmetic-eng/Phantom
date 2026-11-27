@@ -77,6 +77,12 @@ html::-webkit-scrollbar {
 html {
   scrollbar-width: none;
   -ms-overflow-style: none;
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 html.lenis,
@@ -104,6 +110,15 @@ html.lenis body {
   pointer-events: all;
 }
 
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Global typography */
 body {
   font-family: "Basis Grotesque Arabic Pro", sans-serif;
@@ -116,7 +131,6 @@ h4,
 h5,
 h6 {
   font-family: "Nohemi", sans-serif;
-  /* font-weight: 500; */
 }
 
 @layer components {
