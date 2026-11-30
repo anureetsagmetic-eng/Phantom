@@ -79,7 +79,7 @@ function WhyPhantomSection() {
             mediaSrc={niagaraImg}
             mediaAlt="Niagara Falls"
             mediaPosition="left"
-            contentClassName="bg-white px-5 py-14 sm:px-8 sm:py-16 md:px-12 lg:px-14 lg:py-24 xl:px-20"
+            contentClassName="bg-white px-4 py-14 sm:px-8 sm:py-16 md:px-12 lg:px-14 lg:py-24 xl:px-20"
         >
             <div
                 data-aos="fade-up"

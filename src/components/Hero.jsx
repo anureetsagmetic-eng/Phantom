@@ -6,7 +6,7 @@ function Hero() {
     return (
         <section
             id="home"
-            className="banner_sec relative flex min-h-[72dvh] items-center bg-cover bg-center bg-no-repeat sm:min-h-[78dvh] lg:min-h-[82dvh] lg:bg-fixed"
+            className="banner_sec relative flex min-h-[unset] items-center bg-cover bg-center bg-no-repeat sm:min-h-[78dvh] lg:min-h-[82dvh] lg:bg-fixed"
             style={{ backgroundImage: `url(${banner})` }}
         >
             {/* Light dark overlay */}
@@ -26,7 +26,7 @@ function Hero() {
                         data-aos="fade-up"
                         data-aos-duration="1100"
                         data-aos-delay="150"
-                        className="bnnr_txt mt-6 sm:mt-8 md:pl-[88px] lg:pl-[102px]"
+                        className="bnnr_txt mt-4 sm:mt-8 md:pl-[88px] lg:pl-[102px]"
                     >
                         <p className="relative max-w-[780px] text-[15px] leading-[1.55] text-white sm:text-lg lg:text-xl md:before:absolute md:before:-left-[64px] lg:before:-left-[74px] md:before:top-3.5 md:before:h-px md:before:w-12 lg:before:w-14 md:before:bg-white/70 md:before:content-['']">
                             Phantom Travel is a boutique travel company specialising in unique and

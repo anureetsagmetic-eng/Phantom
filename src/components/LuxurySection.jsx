@@ -17,7 +17,7 @@ function LuxurySection() {
             contentClassName="bg-[#132620] bg-cover bg-center bg-no-repeat"
         >
             <div
-                className="flex h-full w-full items-center bg-cover bg-center bg-no-repeat px-5 py-14 sm:px-8 sm:py-16 md:px-12 lg:px-14 lg:py-[120px] xl:px-20 xl:py-[130px]"
+                className="flex h-full w-full items-center bg-cover bg-center bg-no-repeat px-4 py-14 sm:px-8 sm:py-16 md:px-12 lg:px-14 lg:py-[120px] xl:px-20 xl:py-[130px]"
                 style={{ backgroundImage: `url(${lxryBg})` }}
             >
                 <div className="mx-auto w-full max-w-[560px] lg:ml-auto lg:mr-6 xl:mr-10">
