@@ -138,3 +138,25 @@ h6 {
     @apply inline-block text-[14px] font-bold leading-[18.07px] uppercase text-center text-[#F4EBD0] bg-[#D6AD60] py-[15px] px-[27px] rounded-[200px] transition-all duration-300 ease-in hover:bg-[#132620] hover:text-[#fff];
   }
 }
+
+@keyframes scrollFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-float {
+  animation: scrollFloat 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-float {
+    animation: none;
+  }
+}

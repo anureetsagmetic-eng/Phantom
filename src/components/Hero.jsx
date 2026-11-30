@@ -50,9 +50,12 @@ function Hero() {
             {/* Scroll down indicator */}
             <a
                 href="#experiences"
-                className="absolute bottom-8 right-5 z-10 hidden flex-col items-center gap-3 text-white transition-opacity hover:opacity-80 md:flex lg:bottom-10 lg:right-6"
+                className="group absolute bottom-8 right-5 z-10 hidden flex-col items-center gap-3 text-white/90 transition-all duration-300 hover:text-[#D6AD60] md:flex lg:bottom-10 lg:right-6"
             >
-                <span aria-hidden="true">
+                <span
+                    aria-hidden="true"
+                    className="animate-scroll-float transition-transform duration-300 group-hover:translate-y-1"
+                >
                     <img src={downArrow} alt="arrow-down" />
                 </span>
                 <span className="text-[13px] uppercase tracking-[0.2em] [writing-mode:vertical-rl] lg:text-[14px]">
