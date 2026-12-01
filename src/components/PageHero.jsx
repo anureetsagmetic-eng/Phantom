@@ -99,7 +99,7 @@ function PageHero({
                 </div>
             </div>
 
-            {scrollTargetId && (
+            {/* {scrollTargetId && (
                 <a
                     href={`#${scrollTargetId}`}
                     className="group absolute bottom-8 right-5 z-10 hidden flex-col items-center gap-3 text-white/90 transition-all duration-300 hover:text-[#D6AD60] md:flex lg:bottom-10 lg:right-6"
@@ -114,7 +114,7 @@ function PageHero({
                         Scroll down
                     </span>
                 </a>
-            )}
+            )} */}
         </section>
     );
 }
