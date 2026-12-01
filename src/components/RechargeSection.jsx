@@ -4,7 +4,13 @@ import halfPImg from "../assets/images/hf_p.png";
 /**
  * Full-width dark green CTA banner encouraging visitors to request their trip.
  */
-function RechargeSection() {
+function RechargeSection({
+    heading = "Ready to recharge and refocus?",
+    description = "Take the first step towards a getaway thats both luxurious and inspiring",
+    ctaLabel = "Request Your Trip",
+    ctaHref = "#contact",
+    ctaTo,
+}) {
     return (
         <section
             id="recharge"
@@ -24,15 +30,14 @@ function RechargeSection() {
                     className="mx-auto max-w-[680px] text-center"
                 >
                     <h3 className="text-2xl font-medium leading-[1.18] text-white sm:text-3xl md:text-[44px] lg:text-[54px]">
-                        Ready to recharge and refocus?
+                        {heading}
                     </h3>
                     <p className="mt-3.5 text-[15px] leading-[1.55] text-white/80 sm:mt-4 sm:text-[17px] md:text-[18px]">
-                        Take the first step towards a getaway thats both luxurious
-                        and inspiring
+                        {description}
                     </p>
                     <div className="mt-7 sm:mt-8">
-                        <Button variant="light" href="#contact">
-                            Request Your Trip
+                        <Button variant="light" to={ctaTo} href={ctaHref}>
+                            {ctaLabel}
                         </Button>
                     </div>
                 </div>

@@ -1,20 +1,38 @@
 import { useCallback, useEffect } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import Experience from "./components/Experience";
 import Footer from "./components/Footer";
-import Hero from "./components/Hero";
-import LuxurySection from "./components/LuxurySection";
 import Navbar from "./components/Navbar";
-import OurStorySection from "./components/OurStorySection";
 import PageLoader from "./components/PageLoader";
-import PlanningSection from "./components/PlanningSection";
-import RechargeSection from "./components/RechargeSection";
-import TravelGallerySection from "./components/TravelGallerySection";
-import WhyPhantomSection from "./components/WhyPhantomSection";
 import useLenis from "./hook/useLenis";
+import ExperiencesPage from "./pages/ExperiencesPage";
+import HomePage from "./pages/HomePage";
 
-function App() {
+function RouteScrollManager() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.querySelector(hash);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    } else {
+      window.scrollTo(0, 0);
+    }
+
+    const timer = setTimeout(() => {
+      AOS.refreshHard();
+    }, 60);
+
+    return () => clearTimeout(timer);
+  }, [pathname, hash]);
+
+  return null;
+}
+
+function AppContent() {
   useLenis();
 
   useEffect(() => {
@@ -32,18 +50,26 @@ function App() {
 
   return (
     <>
+      <RouteScrollManager />
       <PageLoader onFinish={handleLoaderFinish} />
       <Navbar />
-      <Hero />
-      <Experience />
-      <LuxurySection />
-      <PlanningSection />
-      <WhyPhantomSection />
-      <OurStorySection />
-      <RechargeSection />
-      <TravelGallerySection />
+      <main>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/experiences" element={<ExperiencesPage />} />
+          <Route path="*" element={<HomePage />} />
+        </Routes>
+      </main>
       <Footer />
     </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
   );
 }
 

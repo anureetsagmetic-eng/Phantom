@@ -3,14 +3,14 @@ import NewsletterForm from "./NewsletterForm";
 import btmLogo from "../assets/images/btm_logo.png";
 
 const PRIMARY_LINKS = [
-    { label: "Experiences", href: "#experiences" },
-    { label: "How We Work", href: "#how-we-work" },
-    { label: "Why Phantom?", href: "#why-phantom" },
-    { label: "Our story", href: "#our-story" },
+    { label: "Experiences", to: "/experiences" },
+    { label: "How We Work", to: "/#how-we-work" },
+    { label: "Why Phantom?", to: "/#why-phantom" },
+    { label: "Our story", to: "/#our-story" },
 ];
 
 const SECONDARY_LINKS = [
-    { label: "About Us", href: "#our-story" },
+    { label: "About Us", to: "/#our-story" },
     { label: "Contact Us", href: "#contact" },
 ];
 

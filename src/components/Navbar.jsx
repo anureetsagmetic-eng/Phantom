@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
 import "./Navbar.css";
 import Button from "./Button";
 import logo from "../assets/images/logo.png";
 
 const NAV_LINKS = [
-    { label: "Home", href: "#home" },
-    { label: "Experiences", href: "#experiences" },
-    { label: "How We Work", href: "#how-we-work" },
-    { label: "Why Phantom?", href: "#why-phantom" },
-    { label: "Our Story", href: "#our-story" },
+    { label: "Home", to: "/", isRoute: true },
+    { label: "Experiences", to: "/experiences", isRoute: true },
+    { label: "How We Work", to: "/#how-we-work", isRoute: false },
+    { label: "Why Phantom?", to: "/#why-phantom", isRoute: false },
+    { label: "Our Story", to: "/#our-story", isRoute: false },
 ];
 
 function Navbar() {
@@ -55,13 +56,13 @@ function Navbar() {
                 <div className="header-cont mx-auto w-full px-4 sm:px-6 lg:px-8">
                     <nav className="navbar flex items-center justify-between py-4 lg:py-6">
                         <div className="logo">
-                            <a className="navbar-brand block" href="#home" onClick={closeMenu}>
+                            <Link className="navbar-brand block" to="/" onClick={closeMenu}>
                                 <img
                                     className="h-8 w-auto sm:h-9 lg:h-10"
                                     src={logo}
                                     alt="Phantom Travel"
                                 />
-                            </a>
+                            </Link>
                         </div>
 
                         <button
@@ -97,12 +98,26 @@ function Navbar() {
                             <ul className="navbar-nav flex items-center gap-6 xl:gap-10">
                                 {NAV_LINKS.map((item) => (
                                     <li key={item.label} className="nav-item">
-                                        <a
-                                            className="nav-link whitespace-nowrap text-[14px] font-medium uppercase tracking-wide text-black transition-colors duration-200 hover:text-[#D4A857] xl:text-[15px]"
-                                            href={item.href}
-                                        >
-                                            {item.label}
-                                        </a>
+                                        {item.isRoute ? (
+                                            <NavLink
+                                                to={item.to}
+                                                end={item.to === "/"}
+                                                className={({ isActive }) =>
+                                                    `nav-link whitespace-nowrap text-[14px] font-medium uppercase tracking-wide transition-colors duration-200 hover:text-[#D4A857] xl:text-[15px] ${
+                                                        isActive ? "text-[#D6AD60]" : "text-black"
+                                                    }`
+                                                }
+                                            >
+                                                {item.label}
+                                            </NavLink>
+                                        ) : (
+                                            <Link
+                                                to={item.to}
+                                                className="nav-link whitespace-nowrap text-[14px] font-medium uppercase tracking-wide text-black transition-colors duration-200 hover:text-[#D4A857] xl:text-[15px]"
+                                            >
+                                                {item.label}
+                                            </Link>
+                                        )}
                                     </li>
                                 ))}
                             </ul>
@@ -130,14 +145,32 @@ function Navbar() {
                         <ul className="flex flex-col space-y-1">
                             {NAV_LINKS.map((item) => (
                                 <li key={item.label}>
-                                    <a
-                                        href={item.href}
-                                        onClick={closeMenu}
-                                        tabIndex={isOpen ? 0 : -1}
-                                        className="block rounded-md px-2 py-2.5 text-[15px] font-medium uppercase tracking-wide text-[#12261C] transition-colors duration-200 hover:bg-[#132620]/5 hover:text-[#D6AD60]"
-                                    >
-                                        {item.label}
-                                    </a>
+                                    {item.isRoute ? (
+                                        <NavLink
+                                            to={item.to}
+                                            end={item.to === "/"}
+                                            onClick={closeMenu}
+                                            tabIndex={isOpen ? 0 : -1}
+                                            className={({ isActive }) =>
+                                                `block rounded-md px-2 py-2.5 text-[15px] font-medium uppercase tracking-wide transition-colors duration-200 hover:bg-[#132620]/5 hover:text-[#D6AD60] ${
+                                                    isActive
+                                                        ? "bg-[#132620]/5 text-[#D6AD60]"
+                                                        : "text-[#12261C]"
+                                                }`
+                                            }
+                                        >
+                                            {item.label}
+                                        </NavLink>
+                                    ) : (
+                                        <Link
+                                            to={item.to}
+                                            onClick={closeMenu}
+                                            tabIndex={isOpen ? 0 : -1}
+                                            className="block rounded-md px-2 py-2.5 text-[15px] font-medium uppercase tracking-wide text-[#12261C] transition-colors duration-200 hover:bg-[#132620]/5 hover:text-[#D6AD60]"
+                                        >
+                                            {item.label}
+                                        </Link>
+                                    )}
                                 </li>
                             ))}
                         </ul>

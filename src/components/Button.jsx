@@ -1,9 +1,14 @@
+import { Link } from "react-router-dom";
+
 /**
  * Reusable CTA button/link supporting primary, light (for dark backgrounds),
  * and circular ("GET STARTED") visual variants.
+ * Renders a React Router <Link> when `to` is provided, <button> when `type` is provided,
+ * or an anchor <a> otherwise.
  */
 function Button({
     children,
+    to,
     href = "#",
     variant = "primary",
     className = "",
@@ -22,10 +27,31 @@ function Button({
 
     const resolvedClassName = `${variantClasses[variant] || variantClasses.primary} ${className}`.trim();
 
-    if (type || !href) {
+    if (type) {
         return (
             <button
-                type={type || "button"}
+                type={type}
+                onClick={onClick}
+                className={resolvedClassName}
+                {...props}
+            >
+                {children}
+            </button>
+        );
+    }
+
+    if (to) {
+        return (
+            <Link to={to} onClick={onClick} className={resolvedClassName} {...props}>
+                {children}
+            </Link>
+        );
+    }
+
+    if (!href) {
+        return (
+            <button
+                type="button"
                 onClick={onClick}
                 className={resolvedClassName}
                 {...props}
